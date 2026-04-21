@@ -36,9 +36,18 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Budget ($)</label>
-                        <input type="number" name="budget" step="0.01" min="0" class="form-control"
-                               value="{{ old('budget') }}" placeholder="0.00">
+                        <label class="form-label">{{ __('Budget') }}</label>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <input type="number" name="budget" step="0.01" min="0" class="form-control"
+                                   value="{{ old('budget') }}" placeholder="0.00" style="flex: 1;">
+                            <select name="currency" class="form-control" style="width: 100px;">
+                                <option value="USD" {{ old('currency') == 'USD' ? 'selected' : '' }}>USD</option>
+                                <option value="SAR" {{ old('currency') == 'SAR' ? 'selected' : '' }}>SAR</option>
+                                <option value="EUR" {{ old('currency') == 'EUR' ? 'selected' : '' }}>EUR</option>
+                                <option value="GBP" {{ old('currency') == 'GBP' ? 'selected' : '' }}>GBP</option>
+                                <option value="EGP" {{ old('currency') == 'EGP' ? 'selected' : '' }}>EGP</option>
+                            </select>
+                        </div>
                     </div>
 
                     <div class="form-group">

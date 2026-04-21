@@ -19,6 +19,7 @@ class Project extends Model
         'description',
         'status',
         'budget',
+        'currency',
         'deadline',
     ];
 
@@ -50,7 +51,7 @@ class Project extends Model
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
-            ->logOnly(['title', 'status', 'budget', 'deadline'])
+            ->logOnly(['title', 'status', 'budget', 'currency', 'deadline'])
             ->logOnlyDirty()
             ->dontSubmitEmptyLogs();
     }

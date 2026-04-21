@@ -33,7 +33,7 @@
                                 </span>
                             </td>
                             <td style="color:#4ade80;">
-                                {{ $project->budget ? '$'.number_format($project->budget, 2) : '—' }}
+                                {{ $project->budget ? $project->currency . ' ' . number_format($project->budget, 2) : '—' }}
                             </td>
                             <td style="color:#94a3b8;">
                                 {{ $project->deadline ? $project->deadline->format('M d, Y') : '—' }}

@@ -14,13 +14,18 @@ class Invoice extends Model
     protected $fillable = [
         'project_id',
         'amount',
+        'currency',
         'status',
         'due_date',
+        'tax_percentage',
+        'discount_amount',
     ];
 
     protected $casts = [
         'due_date' => 'date',
         'amount'   => 'decimal:2',
+        'tax_percentage' => 'decimal:2',
+        'discount_amount' => 'decimal:2',
     ];
 
     public function project(): BelongsTo
@@ -31,7 +36,7 @@ class Invoice extends Model
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
-            ->logOnly(['amount', 'status', 'due_date'])
+            ->logOnly(['amount', 'currency', 'status', 'due_date', 'tax_percentage', 'discount_amount'])
             ->logOnlyDirty()
             ->dontSubmitEmptyLogs();
     }

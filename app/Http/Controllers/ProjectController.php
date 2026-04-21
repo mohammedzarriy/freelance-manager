@@ -33,6 +33,7 @@ class ProjectController extends Controller
             'description' => 'nullable|string',
             'status'      => 'required|in:pending,in_progress,completed',
             'budget'      => 'nullable|numeric|min:0',
+            'currency'    => 'required|string|size:3',
             'deadline'    => 'nullable|date',
         ]);
 
@@ -67,6 +68,7 @@ class ProjectController extends Controller
             'description' => 'nullable|string',
             'status'      => 'required|in:pending,in_progress,completed',
             'budget'      => 'nullable|numeric|min:0',
+            'currency'    => 'required|string|size:3',
             'deadline'    => 'nullable|date',
         ]);
 
